@@ -1,0 +1,211 @@
+<?xml version="1.0"?>
+<robot name="mesh_preview">
+
+  <!-- Materials -->
+  <material name="gold_body">
+    <color rgba="0.8 0.6 0.2 1.0"/>
+  </material>
+  <material name="wheel_black">
+    <color rgba="0.05 0.05 0.05 1.0"/>
+  </material>
+  <material name="pendulum_blue">
+    <color rgba="0.2 0.5 0.9 1.0"/>
+  </material>
+  <material name="collision_green">
+    <color rgba="0.0 1.0 0.0 0.5"/>
+  </material>
+
+   <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
+  </link>
+
+  <link name="main_body">
+    <inertial>
+      <origin xyz="0 0 0.07759" rpy="0 0 0"/>
+      <mass value="4.660"/>
+      <inertia ixx="0.053562133" ixy="0.0" ixz="0.0"
+               iyy="0.025222357" iyz="0.0"
+               izz="0.036005875"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="model/meshes/main_body_51kg.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="gold_body"/>
+    </visual>
+  </link>
+
+  <joint name="main_body" type="fixed">
+    <parent link="base_link"/>
+    <child link="main_body"/>
+    <origin xyz="0 0 0.106" rpy="0 0 0"/>
+  </joint>
+
+  <link name="rod">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.100"/>
+      <inertia ixx="0.000001667" ixy="0.0" ixz="0.0"
+               iyy="0.001268333" iyz="0.0"
+               izz="0.001268333"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="model/meshes/rod_01.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="gold_body"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.390 0.010 0.010"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="rod" type="fixed">
+    <parent link="base_link"/>
+    <child link="rod"/>
+    <origin xyz="0 0 0.101" rpy="0 0 0"/>
+  </joint>
+
+  <link name="motor_gear_left">
+    <inertial>
+      <origin xyz="0 0.017280 0.035534" rpy="0 0 0"/>
+      <mass value="1.170"/>
+      <inertia ixx="0.002036260" ixy="0.0" ixz="0.0"
+               iyy="0.000564746" iyz="0.000010892"
+               izz="0.002051324"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="model/meshes/motor_gear_095kg.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="gold_body"/>
+    </visual>
+  </link>
+
+  <joint name="motor_gear_left" type="fixed">
+    <parent link="base_link"/>
+    <child link="motor_gear_left"/>
+    <origin xyz="0 -0.134153 0.040005" rpy="0 0 0"/>
+  </joint>
+
+  <link name="motor_gear_right">
+    <inertial>
+      <origin xyz="0 0.017280 0.035534" rpy="0 0 0"/>
+      <mass value="1.170"/>
+      <inertia ixx="0.002036260" ixy="0.0" ixz="0.0"
+               iyy="0.000564746" iyz="0.000010892"
+               izz="0.002051324"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="model/meshes/motor_gear_095kg.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="gold_body"/>
+    </visual>
+  </link>
+
+  <joint name="motor_gear_right" type="fixed">
+    <parent link="base_link"/>
+    <child link="motor_gear_right"/>
+    <origin xyz="0 0.134153 0.040005" rpy="0 0 3.14159265359"/>
+  </joint>
+
+  <link name="left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.250"/>
+      <inertia ixx="0.000362295" ixy="0.0" ixz="0.0"
+               iyy="0.000683855" iyz="0.0"
+               izz="0.000362295"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.075" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="model/meshes/wheel_032kg.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="wheel_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.075" length="0.012"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="left_wheel" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 -0.20 0.075" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="1.0" velocity="100"/>
+    <dynamics damping="0.00015" friction="0.0"/>
+  </joint>
+
+  <link name="right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.250"/>
+      <inertia ixx="0.000362295" ixy="0.0" ixz="0.0"
+               iyy="0.000683855" iyz="0.0"
+               izz="0.000362295"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.075" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="model/meshes/wheel_032kg.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="wheel_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.075" length="0.012"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="right_wheel" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 0.20 0.075" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="1.0" velocity="100"/>
+    <dynamics damping="0.00015" friction="0.0"/>
+  </joint>
+
+  <link name="pendulum">
+    <inertial>
+      <origin xyz="0 0 0.032533" rpy="0 0 0"/>
+      <mass value="0.430"/>
+      <inertia ixx="0.000218115" ixy="0.0" ixz="0.0"
+               iyy="0.000218115" iyz="0.0"
+               izz="0.000189926"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="model/meshes/pendulum_043.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="pendulum_blue"/>
+    </visual>
+  </link>
+
+  <joint name="pendulum" type="fixed">
+    <parent link="base_link"/>
+    <child link="pendulum"/>
+    <origin xyz="0 0 0.62" rpy="0 0 0"/>
+  </joint>
+
+</robot>
