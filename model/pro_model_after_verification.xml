@@ -1,0 +1,201 @@
+<mujoco model="mesh_preview">
+  <compiler angle="radian" coordinate="local" meshdir="./meshes"/>
+
+  <option timestep="0.01" gravity="0 0 -9.81"/>
+
+  <visual>
+    <map znear="0.01"/>
+    <quality shadowsize="4096"/>
+    <scale framewidth="0.01" framelength="0.15"/>
+  </visual>
+
+  <asset>
+    <mesh name="main_body_mesh" file="main_body_51kg.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="motor_gear_mesh" file="motor_gear_095kg.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="pendulum_mesh" file="pendulum_043.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="rod_mesh" file="rod_01.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wheel_mesh" file="wheel_032kg.stl" scale="0.001 0.001 0.001"/>
+
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512"
+             rgb1=".1 .2 .3" rgb2=".2 .3 .4"/>
+    <material name="grid" texture="grid" texrepeat="1 1"
+              texuniform="true" reflectance=".2"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor"
+          type="plane"
+          size="2 2 .05"
+          material="grid"/>
+
+    <light name="spotlight"
+           diffuse=".8 .8 .8"
+           specular=".3 .3 .3"
+           pos="0 -3 3"
+           dir="0 1 -1"
+           cutoff="45"/>
+
+
+      
+    <body name="robot" pos="0 0 0">
+    <freejoint name="root"/>
+
+  <body name="main_body" pos="0 0 0.106">
+    <!-- <inertial pos="0 0 0.10759" backed by 3cm (axis rotation obtain by means of experiments, not the rotation w.r.t the base)
+          mass="4.660"
+          diaginertia="0.053562133 0.025222357 0.036005875"/> -->
+    <inertial pos="0 0 0.07759"
+          mass="4.660"
+          diaginertia="0.053562133 0.025222357 0.036005875"/>
+
+    <geom name="main_body_visual"
+          type="mesh"
+          mesh="main_body_mesh"
+          rgba="0.8 0.6 0.2 1"
+          contype="0"
+          conaffinity="0"/>
+  </body>
+
+  <body name="rod" pos="0 0 0.101">
+    <inertial pos="0 0 0"
+          mass="0.100"
+          diaginertia="0.000001667 0.001268333 0.001268333"/>
+
+    <geom name="rod_visual"
+          type="mesh"
+          mesh="rod_mesh"
+          rgba="0.8 0.6 0.2 1"
+          contype="0"
+          conaffinity="0"/>
+
+      <geom name="rod_collision"
+            type="box"
+            size="0.195 0.005 0.005"
+            pos="0 0 0"
+            rgba="0 1 0 1"
+            friction="1.0 0.005 0.0001"/>
+  </body>
+
+  <body name="motor_gear_left" pos="0 -0.134153 0.040005">
+    <inertial pos="0 0.017280 0.035534"
+          mass="1.170"
+          fullinertia="0.002036260 0.000564746 0.002051324 0 0 0.000010892"/>
+
+    <geom name="motor_gear_visual_left"
+          type="mesh"
+          mesh="motor_gear_mesh"
+          rgba="0.8 0.6 0.2 1"
+          contype="0"
+          conaffinity="0"/>
+  </body>
+
+  <body name="motor_gear_right" pos="0 0.134153 0.040005" quat="0 0 0 1">
+    <inertial pos="0 0.017280 0.035534"
+          mass="1.170"
+          fullinertia="0.002036260 0.000564746 0.002051324 0 0 0.000010892"/>
+
+
+    <geom name="motor_gear_visual1_right"
+          type="mesh"
+          mesh="motor_gear_mesh"
+          rgba="0.8 0.6 0.2 1"
+          contype="0"
+          conaffinity="0"/>
+  </body>
+
+
+  <body name="left_wheel" pos="0 -0.20 0">
+    <joint name="joint_left_wheel"
+           type="hinge"
+           axis="0 -1 0"
+           pos="0 0 0.075"
+           armature="0.00119"
+           damping="0.00015"/>
+
+    <inertial pos="0 0 0.075"
+          mass="0.250"
+          diaginertia="0.000362295 0.000683855 0.000362295"/>
+
+    <geom name="left_wheel_visual"
+          type="mesh"
+          mesh="wheel_mesh"
+          rgba="0.05 0.05 0.05 1"
+          contype="0"
+          conaffinity="0"/>
+
+    <geom name="left_wheel_collision"
+          type="cylinder"
+          size="0.075 0.006"
+          pos="0 0 0.075"
+          quat="0.7071 0.7071 0 0"
+          friction="0.0005 1.5 0.0001"
+          condim="3"/>
+  </body>
+
+
+  <body name="right_wheel" pos="0 0.20 0">
+    <joint name="joint_right_wheel"
+           type="hinge"
+           axis="0 -1 0"
+           pos="0 0 0.075"
+           armature="0.00119"
+           damping="0.00015"/>
+
+    <inertial pos="0 0 0.075"
+          mass="0.250"
+          diaginertia="0.000362295 0.000683855 0.000362295"/>
+
+    <geom name="right_wheel_visual"
+          type="mesh"
+          mesh="wheel_mesh"
+          rgba="0.05 0.05 0.05 1"
+          contype="0"
+          conaffinity="0"/>
+
+    <geom name="right_wheel_collision"
+          type="cylinder"
+          size="0.075 0.006"
+          pos="0 0 0.075"
+          quat="0.7071 0.7071 0 0"
+          friction="0.0005 1.5 0.0001"
+          condim="3"/>
+  </body>
+
+
+  <body name="pendulum" pos="0 0 0.62">
+    <inertial pos="0 0 0.032533"
+          mass="0.430"
+          diaginertia="0.000218115 0.000218115 0.000189926"/>
+
+    <geom name="pendulum_visual"
+          type="mesh"
+          mesh="pendulum_mesh"
+          rgba="0.2 0.5 0.9 1"
+          contype="0"
+          conaffinity="0"/>
+  </body>
+
+</body>
+  </worldbody>
+
+
+  <actuator>
+    <dcmotor name="motor_left"
+          joint="joint_left_wheel"
+          gear="10"
+          ctrlrange="-12 12"
+          input="voltage"
+          resistance="1.0"
+          motorconst="0.025 0.025"
+          />
+
+    <dcmotor name="motor_right"
+          joint="joint_right_wheel"
+          gear="10"
+          input="voltage"
+          ctrlrange="-12 12"
+          resistance="1.0"
+          motorconst="0.025 0.025"
+          />
+  </actuator>
+</mujoco>
